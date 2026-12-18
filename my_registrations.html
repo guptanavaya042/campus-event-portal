@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My registrations{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>My registrations</h1>
+  <form method="post" class="inline">
+    <input name="email" type="email" value="{{ email }}" placeholder="Enter your email" aria-label="Email" required>
+    <button class="btn" type="submit">Look up</button>
+  </form>
+  {% if rows is not none %}
+    {% if rows %}
+    <table class="summary">
+      <tr><th>Event</th><th>Date</th><th>Venue</th><th>Role</th></tr>
+      {% for r in rows %}
+      <tr><td>{{ r.title }}</td><td>{{ r.event_date }}</td><td>{{ r.venue }}</td><td>{{ r.role }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No registrations found for this email.</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

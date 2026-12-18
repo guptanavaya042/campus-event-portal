@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Event Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{{ url_for('index') }}">Campus<span>Events</span></a>
+      <nav>
+        <a href="{{ url_for('index') }}">Events</a>
+        <a href="{{ url_for('my_registrations') }}">My Registrations</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div class="container">Campus Event &amp; Club Portal &middot; Student project</div></footer>
+</body>
+</html>

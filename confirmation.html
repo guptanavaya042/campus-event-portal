@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Registration confirmed{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="success">&#10003; Registration confirmed</h1>
+  <p>Thank you, <strong>{{ reg.name }}</strong>. Here is your summary:</p>
+  <table class="summary">
+    <tr><th>Confirmation no.</th><td>#{{ '%05d' % reg.id }}</td></tr>
+    <tr><th>Event</th><td>{{ reg.title }} ({{ reg.club }})</td></tr>
+    <tr><th>Date</th><td>{{ reg.event_date }}</td></tr>
+    <tr><th>Venue</th><td>{{ reg.venue }}</td></tr>
+    <tr><th>Role</th><td>{{ reg.role }}</td></tr>
+    <tr><th>Registration no.</th><td>{{ reg.reg_number }}</td></tr>
+    <tr><th>Email</th><td>{{ reg.email }}</td></tr>
+  </table>
+  <a class="btn" href="{{ url_for('index') }}">Browse more events</a>
+</section>
+{% endblock %}

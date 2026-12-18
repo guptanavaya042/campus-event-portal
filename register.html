@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register - {{ event.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('event_detail', event_id=event.id) }}">&larr; Back to event</a>
+<section class="panel narrow">
+  <h1>Register for {{ event.title }}</h1>
+  <p class="meta">{{ event.event_date }} &middot; {{ event.venue }} &middot; {{ seats_left }} seats left</p>
+
+  {% if errors %}
+  <ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <form method="post" novalidate>
+    <label for="name">Full name</label>
+    <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+
+    <label for="reg_number">Registration number</label>
+    <input id="reg_number" name="reg_number" value="{{ form.get('reg_number', '') }}" required>
+
+    <label for="email">College email</label>
+    <input id="email" name="email" type="email" value="{{ form.get('email', '') }}" required>
+
+    <label for="role">I want to join as</label>
+    <select id="role" name="role">
+      <option {{ 'selected' if form.get('role') != 'Volunteer' }}>Attendee</option>
+      <option {{ 'selected' if form.get('role') == 'Volunteer' }}>Volunteer</option>
+    </select>
+
+    <button class="btn" type="submit">Confirm registration</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">&larr; All events</a>
+<article class="panel">
+  <span class="tag">{{ event.category }}</span>
+  <h1>{{ event.title }}</h1>
+  <p class="meta">Organised by {{ event.club }}</p>
+  <p>{{ event.description }}</p>
+  <ul class="facts">
+    <li><strong>Date:</strong> {{ event.event_date }}</li>
+    <li><strong>Venue:</strong> {{ event.venue }}</li>
+    <li><strong>Seats left:</strong> {{ seats_left }} of {{ event.capacity }}</li>
+  </ul>
+  {% if seats_left > 0 %}
+  <a class="btn" href="{{ url_for('register', event_id=event.id) }}">Register now</a>
+  {% else %}
+  <p class="error">This event is full.</p>
+  {% endif %}
+</article>
+{% endblock %}
